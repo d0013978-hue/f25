@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Página sencilla</title>
+  <style>
+    :root{--bg:#f7f8fb;--card:#fff;--accent:#6366f1;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,rgba(99,102,241,.12),transparent);padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:700;color:var(--accent)}
+    nav a{margin-left:16px;text-decoration:none;color:var(--muted);font-weight:600}
+    .container{max-width:980px;margin:32px auto;padding:0 20px}
+
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
+    .hero-card{background:var(--card);padding:28px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+    h1{margin:0 0 12px;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 14px rgba(15,23,42,.04)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-primary{background:var(--accent);color:white}
+    footer{margin-top:40px;padding:20px 0;color:var(--muted);text-align:center}
+
+    /* simple responsive */
+    @media(min-width:720px){.hero{grid-template-columns:1fr 420px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">MiPágina</div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#temas">Temas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Bienvenida modal -->
+  <div id="welcome" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.5);z-index:50">
+    <div style="background:var(--card);padding:22px;border-radius:12px;max-width:520px;width:92%;box-shadow:0 12px 30px rgba(2,6,23,.3);text-align:center">
+      <h2 style="margin:0 0 8px">¡Bienvenido a MiPágina!</h2>
+      <p style="margin:0 0 16px;color:var(--muted)">Aquí encuentras temas para investigar. Usa el buscador para encontrar lo que te interesa.</p>
+      <button id="startBtn" class="btn btn-primary" style="min-width:140px">Empezar</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="inicio" class="hero">
+      <div class="hero-card">
+        <h1>Temas de Investigación</h1>
+        <p class="lead">Esta página reúne información básica de varios temas para investigar y aprender. Puedes expandir cada sección, agregar más contenido o usarla como guía para tareas.</p>
+      </div>
+
+      <aside class="hero-card">
+        <strong>Consejos rápidos</strong>
+        <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)">
+          <li>Mantén el diseño simple.</li>
+          <li>Usa imágenes optimizadas (webp/jpg).</li>
+          <li>Prueba en móvil y desktop.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Buscador -->
+    <section style="margin-top:24px">
+      <input id="search" placeholder="Busca un tema... (ej. ciencia, historia)" style="width:100%;padding:12px;border-radius:10px;border:1px solid #e6e9ef;font-size:16px" />
+    </section>
+
+    <section id="temas" style="margin-top:24px">
+      <h2>Temas</h2>
+      <div class="grid" id="cards">
+        <div class="card" data-topic="ciencia">
+          <h3>Ciencia</h3>
+          <p style="color:var(--muted)">Conceptos fundamentales como energía, materia, célula, ecosistemas y más.</p>
+        </div>
+        <div class="card" data-topic="tecnologia tecnologia">
+          <h3>Tecnología</h3>
+          <p style="color:var(--muted)">Inteligencia artificial, internet, hardware y software explicados de forma sencilla.</p>
+        </div>
+        <div class="card" data-topic="historia">
+          <h3>Historia</h3>
+          <p style="color:var(--muted)">Civilizaciones antiguas, eventos importantes y personajes destacados.</p>
+        </div>
+        <div class="card" data-topic="medio ambiente medioambiental">
+          <h3>Medio Ambiente</h3>
+          <p style="color:var(--muted)">Cambio climático, reciclaje, energías renovables y cuidado del planeta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="detalle" style="margin-top:32px">
+      <h2>Información Detallada</h2>
+      <div class="card" style="margin-top:12px" data-topic="ciencia">
+        <h3>Ciencia</h3>
+        <p style="color:var(--muted)">La ciencia estudia el mundo natural mediante la observación y la experimentación. Sus ramas principales incluyen:</p>
+        <ul style="color:var(--muted); padding-left:18px">
+          <li><strong>Biología:</strong> estudia los seres vivos.</li>
+          <li><strong>Física:</strong> estudia la energía, el movimiento y las fuerzas.</li>
+          <li><strong>Química:</strong> estudia la materia y sus transformaciones.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:12px" data-topic="tecnologia">
+        <h3>Tecnología</h3>
+        <p style="color:var(--muted)">La tecnología combina conocimiento y herramientas para resolver problemas y facilitar la vida humana.</p>
+      </div>
+
+      <div class="card" style="margin-top:12px" data-topic="historia">
+        <h3>Historia</h3>
+        <p style="color:var(--muted)">La historia nos permite entender cómo vivieron las sociedades del pasado y cómo han cambiado hasta hoy.</p>
+      </div>
+
+      <div class="card" style="margin-top:12px" data-topic="medio ambiente">
+        <h3>Medio Ambiente</h3>
+        <p style="color:var(--muted)">El estudio del medio ambiente busca comprender y proteger los ecosistemas, fomentando prácticas sostenibles.</p>
+      </div>
+    </section>
+
+    <section id="contacto" style="margin-top:28px">
+      <h2>Contacto</h2>
+      <div class="card" style="margin-top:10px">
+        <form onsubmit="handleContact(event)">
+          <label style="display:block;margin-bottom:8px">Nombre</label>
+          <input id="name" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-bottom:12px" />
+          <label style="display:block;margin-bottom:8px">Mensaje</label>
+          <textarea id="message" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-bottom:12px"></textarea>
+          <button class="btn btn-primary" type="submit">Enviar</button>
+        </form>
+        <p id="status" style="margin-top:12px;color:var(--muted)"></p>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> MiPágina — Información para aprender
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Welcome modal
+    const welcome = document.getElementById('welcome');
+    const startBtn = document.getElementById('startBtn');
+    function closeWelcome(){ welcome.style.display = 'none'; }
+    startBtn.addEventListener('click', closeWelcome);
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeWelcome(); });
+
+    // Simple search that filters cards by data-topic or inner text
+    const search = document.getElementById('search');
+    const cards = Array.from(document.querySelectorAll('#cards .card'))
+      .concat(Array.from(document.querySelectorAll('#detalle .card')));
+
+    function normalize(s){ return s.toLowerCase(); }
+
+    search.addEventListener('input', ()=>{
+      const q = normalize(search.value.trim());
+      if(!q){ cards.forEach(c=>c.style.display='block'); return; }
+      cards.forEach(card=>{
+        const topics = (card.getAttribute('data-topic')||'') + ' ' + card.innerText;
+        const text = normalize(topics);
+        card.style.display = text.includes(q) ? 'block' : 'none';
+      })
+    });
+
+    // Contact handler (simulado)
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('status');
+      if(!name || !message){ status.textContent = 'Por favor completa los campos.'; return; }
+      status.textContent = `¡Gracias ${name}! Tu mensaje ha sido recibido (simulado).`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
